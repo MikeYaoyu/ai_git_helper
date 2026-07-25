@@ -1,0 +1,63 @@
+stages:
+    - sync
+
+variables:
+    GIT_DEPTH: 0
+
+sync_github:
+
+    stage: sync
+
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "github"'
+
+    tags: [nas_gitlab]
+    script:
+
+        - mkdir -p ~/.ssh
+        - echo "$GITHUB_SSH_AI_GIT_HELPER" > ~/.ssh/id_rsa
+        - chmod 700 ~/.ssh
+        - chmod 600 ~/.ssh/id_rsa
+        - ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+        # 【关键】删除 ssh -v 调试命令，避免返回码1导致任务失败
+
+        - git config --global user.name "Mikeyaoyu"
+        - git config --global user.email "jiangyaoyu25@gmail.com"
+        - git remote remove github || true
+        - git remote add github git@github.com:MikeYaoyu/ai_git_helper.git
+        - rm .gitlab-ci.yml
+        - git add .
+        - git commit --allow-empty -m "ci sync clean"
+        # 尝试拉取基线，不存在不报错
+        - git fetch github main:refs/heads/main || true
+        # GitHub main 可能已有提交，使用 force-with-lease 同步当前分支，避免 non-fast-forward
+        - git push --force-with-lease=refs/heads/main github HEAD:refs/heads/main
+
+sync_github_tag:
+
+    stage: sync
+
+    rules:
+        - if: '$CI_COMMIT_TAG'
+
+    tags: [nas_gitlab]
+    script:
+
+        - mkdir -p ~/.ssh
+        - echo "$GITHUB_SSH_AI_GIT_HELPER" > ~/.ssh/id_rsa
+        - chmod 700 ~/.ssh
+        - chmod 600 ~/.ssh/id_rsa
+        - ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+        - git config --global user.name "Mikeyaoyu"
+        - git config --global user.email "jiangyaoyu25@gmail.com"
+        - git remote remove github || true
+        - git remote add github git@github.com:MikeYaoyu/ai_git_helper.git
+        - git fetch origin github
+        - |
+          if ! git merge-base --is-ancestor "$CI_COMMIT_SHA" "origin/github"; then
+            echo "Tag ${CI_COMMIT_TAG} is not on GitLab branch github, skip syncing to GitHub."
+            exit 0
+          fi
+        - git push github "refs/tags/${CI_COMMIT_TAG}:refs/tags/${CI_COMMIT_TAG}"

@@ -1,4 +1,5 @@
-.gradle
-.idea
-.intellijPlatform
-build
+.gradle/
+.kotlin/
+.idea/
+.intellijPlatform/
+build/
