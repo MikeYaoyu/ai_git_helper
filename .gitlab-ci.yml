@@ -31,7 +31,7 @@ sync_github:
         - git commit --allow-empty -m "ci sync clean"
         # 尝试拉取基线，不存在不报错
         - git fetch github main:refs/heads/main || true
-        # GitHub main 可能已有提交，使用 force-with-lease 同步当前分支，避免 non-fast-forward
+        # GitHub main 可能已有提交，使用 force-with-lease 同步当前分支， 避免 non-fast-forward
         - git push --force-with-lease=refs/heads/main github HEAD:refs/heads/main
 
 sync_github_tag:
