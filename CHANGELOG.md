@@ -1,5 +1,9 @@
-<!-- Keep a Changelog guide -> https://keepachangelog.com -->
+# AI Git Helper Changelog
 
-# Ai_commit_gen Changelog
+## [1.0.0]
 
-## [Unreleased]
+- Initial release.
+- Generate Git commit messages from IntelliJ Commit tool window changes.
+- Support OpenAI official and OpenAI-compatible providers.
+- Add model fetching, output language selection, and custom prompt templates.
+- Store API keys using IntelliJ PasswordSafe.

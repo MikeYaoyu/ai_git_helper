@@ -1,12 +1,26 @@
 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M32.0845 7.94025V4H24.0203V7.9896H16.029V4H7.91553V7.94025H4V36H16.0044V32.0045C16.0058 30.9457 16.4274 29.9308 17.1766 29.1826C17.9258 28.4345 18.9412 28.0143 20 28.0143C21.0588 28.0143 22.0743 28.4345 22.8234 29.1826C23.5726 29.9308 23.9942 30.9457 23.9956 32.0045V36H36V7.94025H32.0845Z"
-          fill="url(#paint0_linear)"/>
-    <defs>
-        <linearGradient id="paint0_linear" x1="2.94192" y1="4.89955" x2="37.7772" y2="39.7345"
-                        gradientUnits="userSpaceOnUse">
-            <stop offset="0.15937" stop-color="#3BEA62"/>
-            <stop offset="0.5404" stop-color="#3C99CC"/>
-            <stop offset="0.93739" stop-color="#6B57FF"/>
-        </linearGradient>
-    </defs>
+  <rect x="3" y="3" width="34" height="34" rx="10" fill="#101827"/>
+  <rect x="3.5" y="3.5" width="33" height="33" rx="9.5" stroke="url(#frame)" stroke-opacity=".95"/>
+
+  <path d="M12 14.25C12 12.4551 13.4551 11 15.25 11H24.75C26.5449 11 28 12.4551 28 14.25V20.25C28 22.0449 26.5449 23.5 24.75 23.5H20.55L16.85 27.05C16.3816 27.4994 15.6 27.1674 15.6 26.5183V23.5H15.25C13.4551 23.5 12 22.0449 12 20.25V14.25Z" fill="url(#bubble)"/>
+  <path d="M15.5 19.8V14.9M15.5 19.8C16.3284 19.8 17 20.4716 17 21.3C17 22.1284 16.3284 22.8 15.5 22.8C14.6716 22.8 14 22.1284 14 21.3C14 20.4716 14.6716 19.8 15.5 19.8ZM24.5 18.2V14.9M24.5 18.2C25.3284 18.2 26 18.8716 26 19.7C26 20.5284 25.3284 21.2 24.5 21.2C23.6716 21.2 23 20.5284 23 19.7C23 18.8716 23.6716 18.2 24.5 18.2ZM15.5 14.9C15.5 17.9 18.25 18.8 20 18.8C21.75 18.8 24.5 17.9 24.5 14.9" stroke="#F8FAFC" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M20 8.25L20.7 10.05C20.8084 10.3288 21.0282 10.5492 21.3067 10.6583L23.1 11.36L21.3067 12.0617C21.0282 12.1708 20.8084 12.3912 20.7 12.67L20 14.47L19.3 12.67C19.1916 12.3912 18.9718 12.1708 18.6933 12.0617L16.9 11.36L18.6933 10.6583C18.9718 10.5492 19.1916 10.3288 19.3 10.05L20 8.25Z" fill="#FFE66D"/>
+  <path d="M29.1 25.3L29.55 26.46C29.6449 26.7044 29.8376 26.8977 30.0817 26.9933L31.25 27.45L30.0817 27.9067C29.8376 28.0023 29.6449 28.1956 29.55 28.44L29.1 29.6L28.65 28.44C28.5551 28.1956 28.3624 28.0023 28.1183 27.9067L26.95 27.45L28.1183 26.9933C28.3624 26.8977 28.5551 26.7044 28.65 26.46L29.1 25.3Z" fill="#35F2A5"/>
+
+  <path d="M10.5 29.25H22.5" stroke="#35F2A5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10.5 32.25H18.5" stroke="#6DA8FF" stroke-width="2" stroke-linecap="round"/>
+
+  <defs>
+    <linearGradient id="frame" x1="5.5" y1="4.5" x2="35.5" y2="37" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35F2A5"/>
+      <stop offset=".48" stop-color="#45A3FF"/>
+      <stop offset="1" stop-color="#A66CFF"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="12" y1="10.5" x2="28.8" y2="25.8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2FEA9B"/>
+      <stop offset=".55" stop-color="#348BFF"/>
+      <stop offset="1" stop-color="#8F5CFF"/>
+    </linearGradient>
+  </defs>
 </svg>

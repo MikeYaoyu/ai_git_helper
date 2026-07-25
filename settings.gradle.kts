@@ -1,6 +1,6 @@
 import org.jetbrains.intellij.platform.gradle.extensions.intellijPlatform
 
-rootProject.name = "ai_commit_gen"
+rootProject.name = "aigithelper"
 
 pluginManagement {
     plugins {
